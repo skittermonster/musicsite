@@ -2,6 +2,9 @@
 // audio.js — Web Audio API setup & analysis
 // =========================================
 
+import bongSrc from '../bong.mp3';
+import boomSrc from '../boom.mp3';
+
 let audioContext = null;
 let analyser = null;
 let dataArray = null;
@@ -30,9 +33,9 @@ export function initAudio() {
 
   dataArray = new Uint8Array(analyser.frequencyBinCount);
 
-  // Play sounds
-  playSound('./bong.mp3');
-  playSound('./boom.mp3');
+  // Play sounds using the imported Vite URLs
+  playSound(bongSrc);
+  playSound(boomSrc);
   isPlaying = true;
 }
 
