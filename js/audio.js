@@ -30,16 +30,17 @@ export function initAudio() {
 
   dataArray = new Uint8Array(analyser.frequencyBinCount);
 
-  // Fetch and play the bong sound
-  playBongSound();
+  // Play sounds
+  playSound('./bong.mp3');
+  playSound('./boom.mp3');
   isPlaying = true;
 }
 
 /**
- * Fetches and plays the bong sound.
+ * Fetches and plays a sound file.
  */
-function playBongSound() {
-  fetch('./bong.mp3')
+function playSound(url) {
+  fetch(url)
     .then(response => response.arrayBuffer())
     .then(arrayBuffer => audioContext.decodeAudioData(arrayBuffer))
     .then(audioBuffer => {
@@ -58,7 +59,7 @@ function playBongSound() {
       sourceNode.start(0);
       source = sourceNode;
     })
-    .catch(e => console.error("Error loading bong.mp3:", e));
+    .catch(e => console.error(`Error loading ${url}:`, e));
 }
 
 /**
