@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BLOWN_OUT — Underground heavy-distortion EDM/rap fusion. Music, tour dates, merch, and more." />
+    <title>BLOWN_OUT // ARTIST_SITE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <!-- =============================== -->
+    <!-- LANDING OVERLAY (VISUALIZER)    -->
+    <!-- =============================== -->
+    <div id="landing-overlay">
+      <div id="canvas-container"></div>
+      <div id="goofy-landing-bg"></div>
+
+      <div class="hud hud--top-left">
+        <p>SIGNAL: DISTORTION_OVERRIDE</p>
+        <p>STATUS: <span id="hud-status">[ STANDBY ]</span></p>
+      </div>
+
+      <div class="hud hud--center">
+        <button id="enter-btn">[ ENTER // PLAY ]</button>
+      </div>
+
+      <div class="hud hud--bottom-left">
+        <p>STREAM:</p>
+        <p>
+          <a href="#" class="hud-link">SPOTIFY</a> //
+          <a href="#" class="hud-link">APPLE</a> //
+          <a href="#" class="hud-link">SOUNDCLOUD</a>
+        </p>
+      </div>
+
+      <div class="hud hud--bottom-right">
+        <p>&copy; 2025 BLOWN_OUT</p>
+      </div>
+
+      <div id="scanline-overlay"></div>
+    </div>
+
+    <!-- =============================== -->
+    <!-- STICKY NAVIGATION               -->
+    <!-- =============================== -->
+    <nav id="main-nav" class="nav">
+      <div class="nav__brand">BLOWN_OUT</div>
+      <div class="nav__links">
+        <a href="#releases" class="nav__link">RELEASES</a>
+        <a href="#tour" class="nav__link">TOUR</a>
+        <a href="#merch" class="nav__link">MERCH</a>
+        <a href="#about" class="nav__link">ABOUT</a>
+      </div>
+    </nav>
+
+    <!-- =============================== -->
+    <!-- MAIN CONTENT                     -->
+    <!-- =============================== -->
+    <main id="site-content">
+
+      <!-- RELEASES -->
+      <section id="releases" class="section">
+        <h2 class="section__title">RELEASES_</h2>
+        <div class="releases-grid">
+
+          <div class="release-card" data-release="1">
+            <div class="release-card__art">
+              <div class="release-card__art-placeholder">I</div>
+            </div>
+            <div class="release-card__info">
+              <h3 class="release-card__title">SYSTEM_FAILURE</h3>
+              <p class="release-card__meta">EP // 2025 // 5 TRACKS</p>
+              <div class="release-card__actions">
+                <a href="#" class="btn btn--small">SPOTIFY</a>
+                <a href="#" class="btn btn--small">APPLE</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-card" data-release="2">
+            <div class="release-card__art">
+              <div class="release-card__art-placeholder">II</div>
+            </div>
+            <div class="release-card__info">
+              <h3 class="release-card__title">NEURAL_DAMAGE</h3>
+              <p class="release-card__meta">SINGLE // 2024</p>
+              <div class="release-card__actions">
+                <a href="#" class="btn btn--small">SPOTIFY</a>
+                <a href="#" class="btn btn--small">SOUNDCLOUD</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-card" data-release="3">
+            <div class="release-card__art">
+              <div class="release-card__art-placeholder">III</div>
+            </div>
+            <div class="release-card__info">
+              <h3 class="release-card__title">FREQ_OVERRIDE</h3>
+              <p class="release-card__meta">LP // 2024 // 10 TRACKS</p>
+              <div class="release-card__actions">
+                <a href="#" class="btn btn--small">SPOTIFY</a>
+                <a href="#" class="btn btn--small">APPLE</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-card" data-release="4">
+            <div class="release-card__art">
+              <div class="release-card__art-placeholder">IV</div>
+            </div>
+            <div class="release-card__info">
+              <h3 class="release-card__title">BLOWN_OUT_VOL.1</h3>
+              <p class="release-card__meta">MIXTAPE // 2023 // 8 TRACKS</p>
+              <div class="release-card__actions">
+                <a href="#" class="btn btn--small">SOUNDCLOUD</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TOUR -->
+      <section id="tour" class="section">
+        <h2 class="section__title">TOUR_DATES_</h2>
+        <div class="tour-list">
+
+          <div class="tour-row tour-row--upcoming">
+            <span class="tour-row__date">2025.08.15</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">LOS ANGELES, CA</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">THE ECHO</span>
+            <a href="#" class="tour-row__tickets btn btn--small">[ TICKETS ]</a>
+          </div>
+
+          <div class="tour-row tour-row--upcoming">
+            <span class="tour-row__date">2025.08.22</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">SAN FRANCISCO, CA</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">DNA LOUNGE</span>
+            <a href="#" class="tour-row__tickets btn btn--small">[ TICKETS ]</a>
+          </div>
+
+          <div class="tour-row tour-row--upcoming">
+            <span class="tour-row__date">2025.09.05</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">PORTLAND, OR</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">HOLOCENE</span>
+            <a href="#" class="tour-row__tickets btn btn--small">[ TICKETS ]</a>
+          </div>
+
+          <div class="tour-row tour-row--upcoming">
+            <span class="tour-row__date">2025.09.12</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">SEATTLE, WA</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">NEUMOS</span>
+            <a href="#" class="tour-row__tickets btn btn--small">[ TICKETS ]</a>
+          </div>
+
+          <div class="tour-row tour-row--past">
+            <span class="tour-row__date">2025.06.20</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">AUSTIN, TX</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">MOHAWK</span>
+            <span class="tour-row__tickets tour-row__tickets--past">[ PAST ]</span>
+          </div>
+
+          <div class="tour-row tour-row--past">
+            <span class="tour-row__date">2025.05.10</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__city">CHICAGO, IL</span>
+            <span class="tour-row__sep">//</span>
+            <span class="tour-row__venue">EMPTY BOTTLE</span>
+            <span class="tour-row__tickets tour-row__tickets--past">[ SOLD OUT ]</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MERCH -->
+      <section id="merch" class="section">
+        <h2 class="section__title">MERCH_</h2>
+        <div class="merch-grid">
+
+          <div class="merch-card">
+            <div class="merch-card__image" id="merch-img-1">
+              <img src="./assets/merch-tee.png" alt="Distortion Tee" />
+              <div class="merch-card__noise"></div>
+              <div class="merch-card__price">$35</div>
+            </div>
+            <h3 class="merch-card__title">DISTORTION TEE</h3>
+            <a href="#" class="btn btn--full">[ ADD TO CART ]</a>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__image" id="merch-img-2">
+              <img src="./assets/merch-hoodie.png" alt="Signal Loss Hoodie" />
+              <div class="merch-card__noise"></div>
+              <div class="merch-card__price">$65</div>
+            </div>
+            <h3 class="merch-card__title">SIGNAL_LOSS HOODIE</h3>
+            <a href="#" class="btn btn--full">[ ADD TO CART ]</a>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__image" id="merch-img-3">
+              <img src="./assets/merch-poster.png" alt="Freq Override Poster" />
+              <div class="merch-card__noise"></div>
+              <div class="merch-card__price">$25</div>
+            </div>
+            <h3 class="merch-card__title">FREQ_OVERRIDE POSTER</h3>
+            <a href="#" class="btn btn--full">[ ADD TO CART ]</a>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__image" id="merch-img-4">
+              <img src="./assets/merch-stickers.png" alt="Sticker Pack" />
+              <div class="merch-card__noise"></div>
+              <div class="merch-card__price">$15</div>
+            </div>
+            <h3 class="merch-card__title">STICKER PACK</h3>
+            <a href="#" class="btn btn--full">[ ADD TO CART ]</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <h2 class="section__title">ABOUT_</h2>
+        <div class="about-content">
+          <div class="about-bio">
+            <p class="about-bio__lead">
+              <span class="about-bio__drop-cap">B</span>LOWN_OUT is the sonic weapon 
+              of an anonymous producer operating from the margins of the underground. 
+              Fusing obliterated 808s, screaming distortion, and gutter-level rap cadences 
+              into a sound that refuses to be categorized.
+            </p>
+            <p>
+              Born from the intersection of warehouse raves and DIY punk basements, the 
+              project channels raw frequency abuse into something dangerously close to music. 
+              Every track is built to damage speakers and rewire neural pathways.
+            </p>
+            <p>
+              No compromise. No algorithm. No mercy.
+            </p>
+          </div>
+
+          <div class="about-contact">
+            <h3 class="about-contact__heading">CONTACT_</h3>
+            <div class="about-contact__row">
+              <span class="about-contact__label">BOOKING:</span>
+              <a href="mailto:booking@blownout.xyz" class="about-contact__value">booking@blownout.xyz</a>
+            </div>
+            <div class="about-contact__row">
+              <span class="about-contact__label">PRESS:</span>
+              <a href="mailto:press@blownout.xyz" class="about-contact__value">press@blownout.xyz</a>
+            </div>
+            <div class="about-contact__row">
+              <span class="about-contact__label">MGMT:</span>
+              <a href="mailto:mgmt@blownout.xyz" class="about-contact__value">mgmt@blownout.xyz</a>
+            </div>
+
+            <div class="about-socials">
+              <a href="#" class="about-socials__link">INSTAGRAM</a>
+              <a href="#" class="about-socials__link">TWITTER/X</a>
+              <a href="#" class="about-socials__link">SOUNDCLOUD</a>
+              <a href="#" class="about-socials__link">YOUTUBE</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>&copy; 2025 BLOWN_OUT // ALL RIGHTS RESERVED // NO RIGHTS DESERVED</p>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

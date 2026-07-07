@@ -1,0 +1,744 @@
+/* =========================================
+   BLOWN_OUT — DESIGN SYSTEM & STYLES
+   Neo-Brutalist Anti-Design
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@400;700&display=swap');
+
+/* --- TOKENS --- */
+:root {
+  --black: #000000;
+  --red: #FF0033;
+  --white: #FFFFFF;
+  --grey: #333333;
+  --grey-dim: #666666;
+  --grey-muted: #999999;
+
+  --font-heading: 'Teko', sans-serif;
+  --font-body: 'Share Tech Mono', monospace;
+
+  --section-pad-y: 6rem;
+  --section-pad-x: 3rem;
+}
+
+/* --- RESET --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* =========================================
+   LANDING OVERLAY
+   ========================================= */
+
+#landing-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  background: var(--black);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#landing-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scanline overlay */
+#scanline-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 2;
+}
+
+/* Goofy repeating background overlay */
+#goofy-landing-bg {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url('./landing.webp');
+  background-size: 300px;
+  background-repeat: repeat;
+  opacity: 0.5;
+  z-index: 1; /* above canvas, below HUD */
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  animation: goofySpin 80s linear infinite, goofyPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes goofySpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes goofyPulse {
+  0% { background-size: 250px; filter: hue-rotate(0deg) contrast(2); }
+  100% { background-size: 600px; filter: hue-rotate(180deg) contrast(4); }
+}
+
+/* --- HUD ELEMENTS --- */
+.hud {
+  position: absolute;
+  z-index: 10;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.hud p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.hud--top-left {
+  top: 2rem;
+  left: 2.5rem;
+  color: var(--red);
+  text-shadow: 0 0 8px rgba(255, 0, 51, 0.4);
+}
+
+.hud--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hud--bottom-left {
+  bottom: 2rem;
+  left: 2.5rem;
+  color: var(--grey-dim);
+}
+
+.hud--bottom-right {
+  bottom: 2rem;
+  right: 2.5rem;
+  color: var(--grey);
+}
+
+.hud-link {
+  color: var(--grey-dim);
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.hud-link:hover {
+  color: var(--red);
+  text-shadow: 0 0 10px var(--red);
+}
+
+/* --- ENTER BUTTON --- */
+#enter-btn {
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  padding: 1.2rem 3rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden; /* Hide the running guy when he's outside */
+}
+
+#enter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s linear; /* Faster animation */
+  z-index: -1;
+}
+
+/* The running guy */
+#enter-btn::after {
+  content: '🏃';
+  position: absolute;
+  top: 50%;
+  left: -40px; /* Start off screen left */
+  transform: translateY(-50%) scaleX(1);
+  font-size: 1.8rem;
+  transition: left 0.4s linear; /* Same speed as the red background */
+  z-index: 0;
+  filter: drop-shadow(2px 0px 5px rgba(0,0,0,0.5));
+}
+
+#enter-btn:hover {
+  color: var(--white);
+  border-color: var(--red);
+  text-shadow:
+    2px 0 var(--red),
+    -2px 0 cyan,
+    0 0 20px rgba(255, 0, 51, 0.5);
+  animation: buttonBreak 0.2s infinite steps(2);
+}
+
+@keyframes buttonBreak {
+  0% { transform: translate(0, 0) skewX(0deg); }
+  20% { transform: translate(-3px, 2px) skewX(15deg); clip-path: polygon(0 15%, 100% 15%, 100% 85%, 0 85%); filter: invert(0.2); }
+  40% { transform: translate(4px, -3px) skewX(-10deg); clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); text-shadow: -5px 0 cyan, 5px 0 red; }
+  60% { transform: translate(-2px, 4px) skewX(20deg); clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%); }
+  80% { transform: translate(5px, -1px) skewX(-25deg); clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%); filter: invert(0.8); }
+  100% { transform: translate(-1px, 1px) skewX(5deg); clip-path: none; }
+}
+
+#enter-btn:hover::before {
+  transform: scaleX(1);
+}
+
+#enter-btn:hover::after {
+  left: calc(100% + 10px); /* Run all the way across */
+  font-size: 2.5rem; /* Make guy bigger as it breaks */
+  transform: translateY(-50%) skewX(-30deg) scaleY(1.5); /* stretch him out */
+}
+
+#enter-btn:active {
+  transform: scale(0.9);
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom: 1px solid var(--grey);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.nav.visible {
+  transform: translateY(0);
+}
+
+.nav__brand {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 3px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav__link {
+  color: var(--grey-dim);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: color 0.15s;
+  position: relative;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--red);
+  transition: width 0.2s ease;
+}
+
+.nav__link:hover,
+.nav__link.active {
+  color: var(--white);
+}
+
+.nav__link:hover::after,
+.nav__link.active::after {
+  width: 100%;
+}
+
+/* =========================================
+   SECTIONS (SHARED)
+   ========================================= */
+
+.section {
+  padding: var(--section-pad-y) var(--section-pad-x);
+  border-bottom: 1px solid var(--grey);
+  min-height: 80vh;
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 5px;
+  margin-bottom: 3rem;
+  line-height: 1;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--grey-dim);
+  color: var(--grey-dim);
+  transition: all 0.15s;
+  cursor: pointer;
+  background: transparent;
+}
+
+.btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  text-shadow: 0 0 5px rgba(255, 0, 51, 0.3);
+}
+
+.btn--small {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.btn--full {
+  display: block;
+  text-align: center;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+/* =========================================
+   RELEASES
+   ========================================= */
+
+.releases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.release-card {
+  border: 2px solid var(--grey);
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.release-card:hover {
+  border-color: var(--red);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+.release-card__art {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.release-card__art-placeholder {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: var(--grey-dim);
+  user-select: none;
+}
+
+.release-card:hover .release-card__art-placeholder {
+  color: var(--red);
+  text-shadow: 3px 3px 0 rgba(255, 0, 51, 0.3);
+}
+
+.release-card__info {
+  padding: 1.25rem;
+  border-top: 2px solid var(--grey);
+}
+
+.release-card:hover .release-card__info {
+  border-top-color: var(--red);
+}
+
+.release-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.25rem;
+}
+
+.release-card__meta {
+  font-size: 0.8rem;
+  color: var(--grey-dim);
+  margin-bottom: 1rem;
+}
+
+.release-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* =========================================
+   TOUR
+   ========================================= */
+
+.tour-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tour-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--grey);
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+
+.tour-row:hover {
+  background: rgba(255, 0, 51, 0.03);
+}
+
+.tour-row__date {
+  color: var(--red);
+  font-weight: bold;
+  min-width: 110px;
+}
+
+.tour-row__sep {
+  color: var(--grey);
+}
+
+.tour-row__city {
+  flex: 1;
+  font-weight: bold;
+}
+
+.tour-row__venue {
+  color: var(--grey-dim);
+  flex: 1;
+}
+
+.tour-row__tickets {
+  margin-left: auto;
+}
+
+.tour-row__tickets--past {
+  color: var(--grey-dim);
+  border: 1px solid var(--grey);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.tour-row--past {
+  opacity: 0.4;
+}
+
+.tour-row--past:hover {
+  opacity: 0.6;
+}
+
+/* =========================================
+   MERCH
+   ========================================= */
+
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.merch-card {
+  border: 2px solid var(--grey);
+  transition: border-color 0.2s;
+}
+
+.merch-card:hover {
+  border-color: var(--red);
+}
+
+.merch-card__image {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--grey);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.merch-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s;
+}
+
+.merch-card:hover .merch-card__image img {
+  filter: contrast(1.5) saturate(0.3);
+}
+
+.merch-card__noise {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.merch-card:hover .merch-card__noise {
+  opacity: 1;
+}
+
+.merch-card__price {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--red);
+  color: var(--black);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 0.3rem 1rem;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+  z-index: 3;
+}
+
+.merch-card:hover .merch-card__price {
+  transform: translateY(0);
+}
+
+.merch-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  padding: 1rem 1.25rem 0;
+}
+
+.merch-card .btn--full {
+  margin: 0.75rem 1.25rem 1.25rem;
+  width: calc(100% - 2.5rem);
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+}
+
+.about-bio p {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--grey-muted);
+}
+
+.about-bio__lead {
+  font-size: 1.15rem !important;
+  color: var(--white) !important;
+}
+
+.about-bio__drop-cap {
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.8;
+  margin-right: 0.5rem;
+  color: var(--red);
+}
+
+.about-contact {
+  border-left: 2px solid var(--grey);
+  padding-left: 2.5rem;
+}
+
+.about-contact__heading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.about-contact__row {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.about-contact__label {
+  color: var(--grey-dim);
+  min-width: 90px;
+}
+
+.about-contact__value {
+  color: var(--white);
+  transition: color 0.15s;
+}
+
+.about-contact__value:hover {
+  color: var(--red);
+}
+
+.about-socials {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.about-socials__link {
+  color: var(--grey-dim);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: color 0.15s;
+}
+
+.about-socials__link:hover {
+  color: var(--red);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+  padding: 2rem var(--section-pad-x);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--grey-dim);
+  letter-spacing: 2px;
+  border-top: 1px solid var(--grey);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad-x: 1.5rem;
+    --section-pad-y: 4rem;
+  }
+
+  .section__title {
+    font-size: 3.5rem;
+  }
+
+  .nav__links {
+    gap: 1.5rem;
+  }
+
+  .nav__link {
+    font-size: 0.75rem;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-contact {
+    border-left: none;
+    border-top: 2px solid var(--grey);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
+  .tour-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tour-row__city,
+  .tour-row__venue {
+    flex: none;
+  }
+
+  .releases-grid,
+  .merch-grid {
+    grid-template-columns: 1fr;
+  }
+}
