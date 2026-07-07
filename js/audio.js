@@ -30,69 +30,35 @@ export function initAudio() {
 
   dataArray = new Uint8Array(analyser.frequencyBinCount);
 
-  // Demo: create a gnarly bass oscillator chain
-  startDemoOscillator();
+  // Fetch and play the bong sound
+  playBongSound();
   isPlaying = true;
 }
 
 /**
- * Creates a distorted bass oscillator for demo purposes.
+ * Fetches and plays the bong sound.
  */
-function startDemoOscillator() {
-  // Sub bass
-  const osc1 = audioContext.createOscillator();
-  osc1.type = 'sawtooth';
-  osc1.frequency.setValueAtTime(40, audioContext.currentTime);
-
-  // Second oscillator for texture
-  const osc2 = audioContext.createOscillator();
-  osc2.type = 'square';
-  osc2.frequency.setValueAtTime(80, audioContext.currentTime);
-
-  // LFO to modulate pitch for movement
-  const lfo = audioContext.createOscillator();
-  lfo.type = 'sine';
-  lfo.frequency.setValueAtTime(0.3, audioContext.currentTime);
-  const lfoGain = audioContext.createGain();
-  lfoGain.gain.setValueAtTime(15, audioContext.currentTime);
-  lfo.connect(lfoGain);
-  lfoGain.connect(osc1.frequency);
-
-  // Distortion via waveshaper
-  const distortion = audioContext.createWaveShaper();
-  distortion.curve = makeDistortionCurve(400);
-  distortion.oversample = '4x';
-
-  // Gain control (keep it quiet but analyzable)
-  const gainNode = audioContext.createGain();
-  gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
-
-  // Routing
-  osc1.connect(distortion);
-  osc2.connect(distortion);
-  distortion.connect(analyser);
-  analyser.connect(gainNode);
-  gainNode.connect(audioContext.destination);
-
-  osc1.start();
-  osc2.start();
-  lfo.start();
-
-  source = { osc1, osc2, lfo };
-}
-
-/**
- * Generate a distortion curve for the WaveShaperNode.
- */
-function makeDistortionCurve(amount) {
-  const samples = 44100;
-  const curve = new Float32Array(samples);
-  const deg = Math.PI / 180;
-  for (let i = 0; i < samples; i++) {
-    const x = (i * 2) / samples - 1;
-    curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
-  }
-  return curve;
+function playBongSound() {
+  fetch('./bong.mp3')
+    .then(response => response.arrayBuffer())
+    .then(arrayBuffer => audioContext.decodeAudioData(arrayBuffer))
+    .then(audioBuffer => {
+      const sourceNode = audioContext.createBufferSource();
+      sourceNode.buffer = audioBuffer;
+      
+      // Connect to analyser for the visualizer
+      sourceNode.connect(analyser);
+      
+      // Connect analyser to output
+      const gainNode = audioContext.createGain();
+      gainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
+      analyser.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      sourceNode.start(0);
+      source = sourceNode;
+    })
+    .catch(e => console.error("Error loading bong.mp3:", e));
 }
 
 /**
